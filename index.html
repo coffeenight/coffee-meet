@@ -4,7 +4,11 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Coffee Meet - FULL FINAL Super App</title>
 <meta name="theme-color" content="#6F4E37">
-<meta name="coffee-version" content="v1.0">
+<meta name="coffee-version" content="v1.1">
+<link rel="manifest" href='data:application/manifest+json,{"name":"Coffee Night","short_name":"Coffee Night","display":"standalone","background_color":"%23FFF7ED","theme_color":"%236F4E37","start_url":".","icons":[{"src":"data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>☕</text></svg>","sizes":"512x512","type":"image/svg+xml"}]}'>
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Coffee Night">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
@@ -45,8 +49,17 @@ input,select,textarea{width:100%;padding:11px;margin-top:8px;border:1px solid #d
 </head>
 <body>
 <div id="updateBanner" class="hidden" style="background:#16a34a;color:#fff;padding:14px;text-align:center;font-weight:900;position:sticky;top:0;z-index:9999">🎉 NEW UPDATE AAYA HAI! Naya Feature Aa Gaya! <button onclick="applyUpdate()" style="background:#fff;color:#16a34a;width:auto;margin:0 0 0 10px;padding:8px 16px">🔄 UPDATE NOW</button></div>
-<header>☕ Coffee Meet - Super App <span style="font-size:12px">v1.0 FULL FINAL</span></header>
+<header>☕ Coffee Meet - Super App <span style="font-size:12px">v1.1 FULL FINAL</span></header>
 <div class="lang-bar">🌍 Language: <select id="appLang" onchange="changeLang()" style="width:160px;margin:0;padding:6px"><option value="en">English</option><option value="ur">Urdu</option><option value="hi">Hindi</option><option value="ar">Arabic</option><option value="ps">Pashto</option><option value="pa">Punjabi</option><option value="sd">Sindhi</option><option value="tr">Turkish</option></select> <span id="langNote">All App will show in your Language</span> | <button onclick="sosAlert()" class="sos-btn" style="width:auto;margin:0;padding:6px 12px!important;font-size:13px">🚨 SOS</button></div>
+
+<!-- NEW: INSTALL APP CARD -->
+<div class="card" id="installCard" style="background:#111;color:#fff;text-align:center">
+<div style="font-size:50px">☕🌙</div>
+<h2 style="margin:5px 0">Coffee Night App</h2>
+<p style="font-size:13px;margin:5px 0">Home Screen pe App jaisa lagao - 1 Click me!</p>
+<button id="installBtn" class="green" onclick="installApp()" style="font-size:16px;padding:14px">📱 Add to Home Screen</button>
+<p id="installNote" style="font-size:12px;color:#facc15">Android: Button dabao - iPhone: Share ⬆️ > Add to Home Screen</p>
+</div>
 
 <div class="card"><div class="wallet"><div>🪙 WALLET - VIRTUAL COINS</div><div style="font-size:32px;font-weight:900" id="walletBalance">🪙 1000 Coins</div><div id="walletInfo">Free 1000 Coins | Daily +100 | Invite +200</div></div>
 <div class="flex"><button class="gold" onclick="rechargeCoins(100)">+100 - 10 AED</button><button class="gold" onclick="rechargeCoins(500)">+500 - 40 AED</button><button class="gold" onclick="rechargeCoins(1000)">+1000 - 70 AED</button></div>
@@ -96,7 +109,6 @@ input,select,textarea{width:100%;padding:11px;margin-top:8px;border:1px solid #d
 <hr><b>Live Comments (Auto Translate):</b><div class="chatbox" id="liveChatBox"><p>No comments yet.</p></div><div class="flex"><input id="liveChatInput" placeholder="Comment..."><button onclick="sendLiveChat()" style="width:80px">Send</button></div></div></div>
 </div>
 
-<!-- 🎁 GIFT CELEBRATION OVERLAY -->
 <div id="giftOverlay" class="hidden" style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:9999;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:rgba(0,0,0,0.85)">
 <div style="font-size:40px">✨🎉✨🎊✨🎉✨</div>
 <div id="giftBigEmoji" style="font-size:120px;animation:giftPop 0.6s infinite alternate">🦁</div>
@@ -107,7 +119,18 @@ input,select,textarea{width:100%;padding:11px;margin-top:8px;border:1px solid #d
 </div>
 
 <script>
-let APP_VERSION="v1.0";
+// --- NEW: PWA INSTALL ---
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;document.getElementById('installNote').innerText='✅ Ready! Button dabao aur Install karo!';});
+async function installApp(){
+  if(deferredPrompt){deferredPrompt.prompt();let r=await deferredPrompt.userChoice;if(r.outcome==='accepted'){document.getElementById('installCard').innerHTML='<h2>✅ Installed! Home Screen pe dekh lo! ☕</h2>';}deferredPrompt=null;return;}
+  if(/iPhone|iPad|iPod/i.test(navigator.userAgent)){alert('iPhone me: Neeche Share ⬆️ dabao > Add to Home Screen dabao!');return;}
+  alert('Chrome me: Upar 3 dot ⁝ dabao > Add to Home Screen / Install App dabao!');
+}
+window.addEventListener('appinstalled',()=>{document.getElementById('installCard').innerHTML='<h2>✅ Coffee Night Installed! 🎉</h2>';});
+if(window.matchMedia('(display-mode: standalone)').matches){let c=document.getElementById('installCard');if(c)c.style.display='none';}
+// --- NEW: PERSISTENT LOGIN - logout tak login rahega ---
+let APP_VERSION="v1.1";
 let myPics=[null,null,null],currentChat=null,currentProfile=null,blocked={},friends={},chats={},myCount=0,myMap=null,myLat=0,myLon=0,nearbyShops=[],mySelectedInterests=[],currentRoomCode=null,currentRoomName=null,currentGameCode=null,board=['','','','','','','','',''],gameOver=false,myScore=0,oppScore=0,reports={},trustScores={},isVerified=false,myLang='en',liveOn=false,viewers=0;
 let walletBalance=parseInt(localStorage.getItem('coffeeCoins')||'1000');let currentBet=0,betPlaced=false;
 let totalGiftsCount=0,totalGiftCoins=0;
@@ -132,13 +155,17 @@ function googleLogin(){let n=prompt('Google Login Demo - Apna Naam likho:','Kami
 function inviteFriend(){let link=location.href+'?invite=COFFEE-'+Math.floor(1000+Math.random()*9000);if(navigator.clipboard)navigator.clipboard.writeText(link);alert('📩 Invite Link Copied!\n'+link);}
 function checkForUpdate(){let savedVersion=localStorage.getItem('coffeeAppVersion');if(savedVersion && savedVersion!==APP_VERSION){document.getElementById('updateBanner').classList.remove('hidden');}else{localStorage.setItem('coffeeAppVersion',APP_VERSION);}}
 function applyUpdate(){localStorage.setItem('coffeeAppVersion',APP_VERSION);alert('✅ Update Ho Gaya! Naya Feature Aa Gaya!');location.reload();}
-window.addEventListener('load',()=>{updateWalletUI();let saved=localStorage.getItem('coffeeUser');if(saved){let u=JSON.parse(saved);myPics=u.pics||[null,null,null];document.getElementById('auth').classList.add('hidden');document.getElementById('profileSetup').classList.add('hidden');document.getElementById('main').classList.remove('hidden');document.getElementById('welcomeText').innerText='Welcome, '+u.name;document.getElementById('mySavedPics').innerHTML=myPics.filter(p=>p).map(p=>`<img src="${p}">`).join('');let sf=localStorage.getItem('coffeeFriends');if(sf)friends=JSON.parse(sf);}updateCityFilter();renderPeople();renderFriends();renderBazar();renderEvents();setTimeout(checkForUpdate,1000);});
+window.addEventListener('load',()=>{updateWalletUI();let saved=localStorage.getItem('coffeeUser');if(saved){try{let u=JSON.parse(saved);myPics=u.pics||[null,null,null];document.getElementById('auth').classList.add('hidden');document.getElementById('profileSetup').classList.add('hidden');document.getElementById('main').classList.remove('hidden');document.getElementById('welcomeText').innerText='Welcome, '+u.name;document.getElementById('mySavedPics').innerHTML=myPics.filter(p=>p).map(p=>`<img src="${p}">`).join('');let sf=localStorage.getItem('coffeeFriends');if(sf)friends=JSON.parse(sf);}catch(e){}}updateCityFilter();renderPeople();renderFriends();renderBazar();renderEvents();setTimeout(checkForUpdate,1000);});
 function saveFriends(){localStorage.setItem('coffeeFriends',JSON.stringify(friends));}
 function toggleMyInterest(el){el.classList.toggle('sel');let t=el.innerText;if(mySelectedInterests.includes(t))mySelectedInterests=mySelectedInterests.filter(x=>x!==t);else mySelectedInterests.push(t);}
 function sendOTP(){if(!document.getElementById('email').value)return alert('Enter email');document.getElementById('otpBox').classList.remove('hidden');alert('OTP: 1234');}
-function verifyOTP(){if(document.getElementById('otp').value!=='1234')return alert('Wrong OTP');document.getElementById('auth').classList.add('hidden');document.getElementById('profileSetup').classList.remove('hidden');}
+function verifyOTP(){if(document.getElementById('otp').value!=='1234')return alert('Wrong OTP');
+// PERSISTENT LOGIN: OTP verify hote hi user save - ab logout tak login rahega
+let pending={name:document.getElementById('name').value||'User',email:document.getElementById('email').value,country:document.getElementById('country').value,city:document.getElementById('cityInput').value,pics:myPics,bio:'',interests:[],verified:false,loggedInAt:new Date().toISOString()};
+localStorage.setItem('coffeeUser',JSON.stringify(pending));
+document.getElementById('auth').classList.add('hidden');document.getElementById('profileSetup').classList.remove('hidden');}
 function loadOnePic(e,i){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=x=>{myPics[i]=x.target.result;document.getElementById('pic'+i).innerHTML=`<img src="${x.target.result}">`;let c=myPics.filter(p=>p).length;document.getElementById('picCount').innerText=`Photos: ${c} / Minimum 2`;};r.readAsDataURL(f);}
-function finishProfile(){if(myPics.filter(p=>p).length<2)return alert('Minimum 2 photos!');isVerified=document.getElementById('verifyMe').checked;let user={name:document.getElementById('name').value||'User',email:document.getElementById('email').value,country:document.getElementById('country').value,city:document.getElementById('cityInput').value,pics:myPics,bio:document.getElementById('myBio').value,interests:mySelectedInterests,verified:isVerified};localStorage.setItem('coffeeUser',JSON.stringify(user));document.getElementById('profileSetup').classList.add('hidden');document.getElementById('main').classList.remove('hidden');document.getElementById('welcomeText').innerText='Welcome, '+user.name;document.getElementById('myTrustShow').innerText=(isVerified?'✅ Verified':'⚪ Not Verified')+' | Trust 100';document.getElementById('mySavedPics').innerHTML=myPics.filter(p=>p).map(p=>`<img src="${p}">`).join('');updateCityFilter();renderPeople();renderFriends();}
+function finishProfile(){if(myPics.filter(p=>p).length<2)return alert('Minimum 2 photos!');isVerified=document.getElementById('verifyMe').checked;let user={name:document.getElementById('name').value||'User',email:document.getElementById('email').value,country:document.getElementById('country').value,city:document.getElementById('cityInput').value,pics:myPics,bio:document.getElementById('myBio').value,interests:mySelectedInterests,verified:isVerified,loggedInAt:new Date().toISOString()};localStorage.setItem('coffeeUser',JSON.stringify(user));document.getElementById('profileSetup').classList.add('hidden');document.getElementById('main').classList.remove('hidden');document.getElementById('welcomeText').innerText='Welcome, '+user.name;document.getElementById('myTrustShow').innerText=(isVerified?'✅ Verified':'⚪ Not Verified')+' | Trust 100';document.getElementById('mySavedPics').innerHTML=myPics.filter(p=>p).map(p=>`<img src="${p}">`).join('');updateCityFilter();renderPeople();renderFriends();}
 function logout(){if(confirm('Logout?')){localStorage.removeItem('coffeeUser');location.reload();}}
 function showTab(t){['home','people','friends','chat','room','game','bazar','event','live'].forEach(x=>document.getElementById('tab-'+x).classList.add('hidden'));document.getElementById('tab-'+t).classList.remove('hidden');if(t==='friends')renderFriends();if(t==='bazar')renderBazar();if(t==='event')renderEvents();if(t==='home'&&myMap)setTimeout(()=>myMap.invalidateSize(),200);}
 function calcDist(a,b,c,d){let R=6371;let dLat=(c-a)*Math.PI/180;let dLon=(d-b)*Math.PI/180;let x=Math.sin(dLat/2)**2+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(dLon/2)**2;return (R*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x))).toFixed(1);}
