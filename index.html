@@ -4,12 +4,11 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Coffee Meet - FULL FINAL Super App</title>
 <meta name="theme-color" content="#6F4E37">
-<!-- AUTO UPDATE - NO CACHE -->
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="coffee-version" content="v2.0">
-<link rel="manifest" href='data:application/manifest+json,[STRIPPED] Night","short_name":"Coffee Night","display":"standalone","background_color":"%23FFF7ED","theme_color":"%236F4E37","start_url":".?v=2.0","icons":[{"src":"data:image/svg+xml,[STRIPPED]","sizes":"512x512","type":"image/svg+xml"}]}'>
+<meta name="coffee-version" content="v2.1">
+<link rel="manifest" href='data:application/manifest+json,[STRIPPED] Night","short_name":"Coffee Night","display":"standalone","background_color":"%23FFF7ED","theme_color":"%236F4E37","start_url":".?v=2.1","icons":[{"src":"data:image/svg+xml,[STRIPPED]","sizes":"512x512","type":"image/svg+xml"}]}'>
 <link rel="apple-touch-icon" href="data:image/svg+xml,[STRIPPED]">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Coffee Night">
@@ -61,19 +60,19 @@ input,select,textarea{width:100%;padding:11px;margin-top:8px;border:1px solid #d
 .prayer-box{background:linear-gradient(135deg,#065f46,#059669);color:#fff;padding:16px;border-radius:14px;text-align:center}
 .prayer-row{display:flex;justify-content:space-between;background:rgba(255,255,255,0.15);padding:10px 12px;border-radius:10px;margin:5px 0}
 .search-box{background:#fff;padding:12px;border-radius:14px;margin:12px;box-shadow:0 2px 10px #0001;position:sticky;top:60px;z-index:9}
+.song-row{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,0.12);padding:8px;border-radius:10px;margin:5px 0;text-align:left;cursor:pointer}
+.song-row img{width:50px;height:50px;border-radius:8px}
+.easy-tip{background:#fef3c7;border:1px solid #f59e0b;padding:10px;border-radius:10px;font-size:13px;margin-top:8px;text-align:left}
 @keyframes giftPop{from{transform:scale(1) rotate(-5deg)}to{transform:scale(1.25) rotate(5deg)}}
 @keyframes flashBg{0%{background:rgba(220,38,38,0.9)}25%{background:rgba(245,158,11,0.9)}50%{background:rgba(37,99,235,0.9)}75%{background:rgba(124,58,237,0.9)}100%{background:rgba(22,163,74,0.9)}}
 .gift-flash{animation:flashBg 0.4s infinite}
-@keyframes autoUpdatePulse{0%{transform:scale(1)}50%{transform:scale(1.02)}100%{transform:scale(1)}}
-.auto-update-banner{animation:autoUpdatePulse 1s infinite}
 </style>
 </head>
 <body>
-<!-- AUTO UPDATE BANNER - Will show automatically when new version comes -->
-<div id="updateBanner" class="hidden auto-update-banner" style="background:#16a34a;color:#fff;padding:16px;text-align:center;font-weight:900;position:fixed;top:0;left:0;width:100%;z-index:10000;box-shadow:0 4px 15px rgba(0,0,0,0.3)">🎉 NEW UPDATE IS HERE! Auto Updating in <span id="updateCountdown">3</span>... <button onclick="applyUpdate()" style="background:#fff;color:#16a34a;width:auto;margin:0 0 0 10px;padding:8px 16px">🔄 UPDATE NOW</button></div>
-<div id="updateToast" class="hidden" style="position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:12px 18px;border-radius:20px;z-index:10000;font-size:13px;font-weight:700;box-shadow:0 4px 15px rgba(0,0,0,0.4)">✅ App Updated to <span id="toastVersion"></span> - New Features Added!</div>
+<div id="updateBanner" class="hidden" style="background:#16a34a;color:#fff;padding:16px;text-align:center;font-weight:900;position:fixed;top:0;left:0;width:100%;z-index:10000">🎉 NEW UPDATE IS HERE! Auto Updating in <span id="updateCountdown">5</span>... <button onclick="applyUpdate()" style="background:#fff;color:#16a34a;width:auto;margin:0 0 0 10px;padding:8px 16px">🔄 UPDATE NOW</button></div>
+<div id="updateToast" class="hidden" style="position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:12px 18px;border-radius:20px;z-index:10000;font-size:13px;font-weight:700">✅ App Updated to <span id="toastVersion"></span> - New Features Added!</div>
 
-<header>☕ Coffee Meet - Super App <span style="font-size:12px">v2.0 AUTO UPDATE</span></header>
+<header>☕ Coffee Meet - Super App <span style="font-size:12px">v2.1 EASY + MUSIC SEARCH</span></header>
 <div class="lang-bar">🌍 Language: <select id="appLang" onchange="changeLang()" style="width:160px;margin:0;padding:6px"><option value="en">English</option><option value="ur">Urdu</option><option value="hi">Hindi</option><option value="ar">Arabic</option><option value="ps">Pashto</option><option value="pa">Punjabi</option><option value="sd">Sindhi</option><option value="tr">Turkish</option></select> <span id="langNote">All App will show in your Language</span> | <button onclick="sosAlert()" class="sos-btn" style="width:auto;margin:0;padding:6px 12px!important;font-size:13px">🚨 SOS</button></div>
 
 <div class="search-box">
@@ -102,7 +101,8 @@ input,select,textarea{width:100%;padding:11px;margin-top:8px;border:1px solid #d
 <button class="blue" onclick="inviteAndEarn()">📩 Invite Friend - Earn +200 Coins!</button>
 </div>
 
-<div id="auth" class="card"><h2>Sign Up / Login</h2>
+<div id="auth" class="card"><h2>Sign Up / Login - Easy 3 Steps</h2>
+<div class="easy-tip"><b>How to Login? Very Easy:</b><br>1. Name + Email likho<br>2. Send OTP dabao - OTP Email me aayega<br>3. OTP likho - Done!</div>
 <button class="blue" onclick="googleLogin()">🔵 Continue with Google</button><p style="text-align:center;font-size:12px">OR</p>
 <input id="name" placeholder="Your Name"><input id="email" placeholder="Email - OTP will come here"><select id="country"><option>Pakistan</option><option>India</option><option>USA</option><option>UK</option><option>UAE - Dubai</option><option>UAE - Sharjah</option><option>Saudi Arabia</option><option>Turkey</option></select><input id="cityInput" placeholder="Your City"><input id="pass" type="password" placeholder="Password"><button onclick="sendOTP()">Send OTP to My Email</button><p style="font-size:12px;color:#16a34a">✅ Real OTP - Check your Email Inbox / Spam!</p><div id="otpBox" class="hidden"><input id="otp" placeholder="Enter 6-Digit OTP from your Email"><button class="green" onclick="verifyOTP()">Verify OTP & Continue</button><button class="sec" onclick="sendOTP()">Resend OTP</button><p id="otpInfo" style="font-size:12px"></p></div></div>
 
@@ -118,14 +118,14 @@ input,select,textarea{width:100%;padding:11px;margin-top:8px;border:1px solid #d
 <input type="file" id="changePicInput" accept="image/*" style="display:none" onchange="changeProfilePic(event)">
 <div class="flex"><button class="blue" onclick="document.getElementById('changePicInput').click()">📸 Change Profile Photo</button><button class="sec" onclick="document.getElementById('changePicInput2').click()">🖼️ Change Photo 2</button></div>
 <input type="file" id="changePicInput2" accept="image/*" style="display:none" onchange="changeProfilePic2(event)">
-<p style="font-size:12px;text-align:center">You can change your profile photo anytime! | App Version: <b id="showVersion">v2.0</b> | <span onclick="forceCheckUpdate()" style="color:#2563eb;cursor:pointer;text-decoration:underline">Check for Update</span></p>
+<p style="font-size:12px;text-align:center">You can change your profile photo anytime! | App Version: <b id="showVersion">v2.1</b> | <span onclick="forceCheckUpdate()" style="color:#2563eb;cursor:pointer;text-decoration:underline">Check for Update</span></p>
 <div class="flex" style="margin-top:10px"><button onclick="showTab('home')">🏠 Home</button><button onclick="showTab('people')">👥 People</button><button onclick="showTab('friends')">❤️ Friends (<span id="friendCount">0</span>)</button></div>
 <div class="flex" style="margin-top:8px"><button onclick="showTab('chat')">💬 Chat</button><button onclick="showTab('room')">🔐 Room</button><button class="blue" onclick="showTab('game')">🎮 Game</button></div>
 <div class="flex" style="margin-top:8px"><button class="gold" onclick="showTab('bazar')">🛍️ Friday Bazar</button><button class="purple" onclick="showTab('event')">🎉 Event</button><button class="red" onclick="showTab('live')">📺 Live</button></div>
 <div class="flex" style="margin-top:8px"><button class="green" onclick="showTab('jobs')">💼 Jobs & Services</button><button class="red" onclick="showTab('videos')">🎥 Short Videos</button><button class="green" onclick="showTab('prayer')">🕌 Prayer Time</button></div>
 </div>
 
-<div id="tab-home"><div class="card"><h3>📍 Your Real Live Location</h3><button onclick="getLocation()">📍 Get My Real GPS Location</button><p id="locText">Location not taken yet</p><div id="map"></div></div><div class="card"><h3>☕ Coffee Shops Near You</h3><div id="shops"><p>Tap Get Location</p></div></div></div>
+<div id="tab-home"><div class="card"><h3>📍 Your Real Live Location</h3><button onclick="getLocation()">📍 Get My Real GPS Location</button><p id="locText">Location not taken yet</p><div id="map"></div><div class="easy-tip">Map not showing? Tap Get Location again + Allow Location when phone asks!</div></div><div class="card"><h3>☕ Coffee Shops Near You</h3><div id="shops"><p>Tap Get Location</p></div></div></div>
 
 <div id="tab-people" class="hidden"><div class="card"><h3>🌍 Meet People - Whole World</h3><select id="filterCountry" onchange="updateCityFilter();renderPeople()"><option>All Countries</option><option>Pakistan</option><option>India</option><option>USA</option><option>UK</option><option>UAE - Sharjah</option><option>UAE - Dubai</option></select><select id="filterCity" onchange="renderPeople()"><option>All Cities</option></select><p id="peopleCount"></p><p style="font-size:12px;color:#6F4E37">👆 Tap on any profile to see Bio, Interests & Photos</p><div id="peopleList"></div></div>
 <div id="profileDetail" class="card hidden"><div class="profile-big"><img id="pdImg"></div><h2 id="pdName"></h2><p id="pdLocation"></p><p><b>Trust Score:</b> <span id="pdTrust"></span></p><div class="trust-bar"><div class="trust-fill" id="pdTrustBar" style="width:100%"></div></div><h3 style="margin:12px 0 4px">📝 About / Bio:</h3><p id="pdBio" style="background:#FFF7ED;padding:10px;border-radius:10px"></p><h3 style="margin:12px 0 4px">❤️ Interests:</h3><div id="pdInterests"></div><h3 style="margin:12px 0 4px">📸 Photos:</h3><div class="profile-gallery" id="pdGallery"></div><div class="flex"><button onclick="likePerson(currentProfile)">❤️ Like</button><button class="green" onclick="openChat(currentProfile)">💬 Chat</button><button onclick="addFriendFromProfile()">➕ Add Friend</button></div><button class="red" onclick="reportUser()">🚨 Report This Person</button><p id="reportInfo" style="font-size:12px;color:#dc2626"></p><button class="sec" onclick="closeProfile()">⬅ Back</button></div></div>
@@ -144,25 +144,37 @@ input,select,textarea{width:100%;padding:11px;margin-top:8px;border:1px solid #d
 
 <div id="tab-event" class="hidden"><div class="card"><h3>🎉 Coffee Meetup Event</h3><input id="eventTitle" placeholder="Event Name - e.g. Friday Coffee Meetup"><input id="eventPlace" placeholder="Place / Coffee Shop"><input id="eventTime" placeholder="Time - e.g. Friday 7 PM"><textarea id="eventDesc" placeholder="Event Details..."></textarea><button class="purple" onclick="createEvent()">➕ Create Event - I Am Host</button><hr><div id="eventList"></div></div></div>
 
-<div id="tab-live" class="hidden"><div class="card"><div class="live-box"><h3>📺 LIVE STREAM</h3><p id="liveStatus">You are Offline</p>
+<div id="tab-live" class="hidden"><div class="card"><div class="live-box"><h3>📺 LIVE STREAM - Easy Steps</h3>
+<div class="easy-tip" style="background:#111;color:#fff;border-color:#fff"><b>How to Go Live? Very Easy:</b><br>1. Tap GO LIVE<br>2. Tap Camera ON > Tap Allow<br>3. If Camera not opening: iPhone Settings > Safari > Camera > Allow<br>4. Screen Share: iPhone me Control Center > Screen Recording use karo - Browser se nahi hota!</div>
+<p id="liveStatus">You are Offline</p>
 <video id="screenVideo" autoplay playsinline style="width:100%;height:220px;background:#000;border-radius:12px;display:none"></video>
 <video id="camVideo" autoplay playsinline muted style="width:100%;height:260px;background:#000;border-radius:12px;display:none;object-fit:cover"></video>
 <div id="liveVideo" style="background:#333;height:180px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:50px">☕📹</div>
 <p id="camStatus" style="font-size:13px;color:#facc15">📹 Camera is OFF - Tap Camera ON if you want to show your face!</p>
-<button class="red" onclick="goLive()">🔴 GO LIVE</button><button class="sec" onclick="stopLive()">⏹️ Stop Live</button>
-<div class="flex"><button class="purple" onclick="startCamera()">📹 Camera ON - Show My Face</button><button class="sec" onclick="stopCamera()">📹 Camera OFF</button></div>
+<div id="iphoneCamHelp" class="hidden" style="background:#dc2626;color:#fff;padding:10px;border-radius:10px;font-size:13px;margin:8px 0">📱 iPhone Fix: Settings > Safari > Camera > Allow > Microphone > Allow > Phir App band karke dobara kholo > Camera ON dabao!</div>
+<button class="red" onclick="goLive()">🔴 GO LIVE - Step 1</button><button class="sec" onclick="stopLive()">⏹️ Stop Live</button>
+<div class="flex"><button class="purple" onclick="startCamera()">📹 Camera ON - Step 2</button><button class="sec" onclick="stopCamera()">📹 Camera OFF</button></div>
 <div class="flex"><button class="blue" onclick="switchCamera()">🔄 Switch Camera - Front / Back</button><button class="gold" onclick="toggleMic()">🎤 Mic ON / OFF</button></div>
-<button class="blue" onclick="screenShare()">🖥️ Share My Screen - REAL</button>
+<button class="blue" onclick="screenShare()">🖥️ Share My Screen - Android / Laptop</button>
+<button class="sec" onclick="alert('iPhone: Swipe Down from Top Right > Tap Screen Recording Button > Select Coffee Night!')">📱 iPhone Screen Share - How To?</button>
 <button class="sec" onclick="stopScreenShare()">⏹️ Stop Screen Share</button>
 <button class="gold" onclick="pickOnCall()">📞 Pick Someone on Call</button>
 <p id="screenStatus" style="font-size:12px;color:#facc15">Screen Share is OFF</p>
 <p id="liveViewers">👁️ Viewers: 0</p></div>
+
+<!-- NEW: MUSIC SEARCH - Search Any Song -->
 <div class="music-box">
-<h3 style="margin:0">🎵 LIVE MUSIC & TILAWAT</h3>
+<h3 style="margin:0">🎵 LIVE MUSIC - Search Any Song!</h3>
+<p style="font-size:12px;color:#facc15">Jo song chahiye, search karo - wo lag jayega!</p>
+<input id="musicSearchInput" placeholder="Search Song - e.g. Atif Aslam, Arijit Singh, Nusrat, Tilawat..." style="background:#fff;color:#000">
+<button class="green" onclick="searchMusic()">🔍 Search Song</button>
+<div class="flex"><button class="sec" style="color:#000" onclick="quickMusic('Atif Aslam')">Atif Aslam</button><button class="sec" style="color:#000" onclick="quickMusic('Arijit Singh')">Arijit</button><button class="sec" style="color:#000" onclick="quickMusic('Nusrat Fateh')">Nusrat</button><button class="sec" style="color:#000" onclick="quickMusic('Quran')">Quran</button></div>
 <p id="nowPlaying" style="font-size:13px;color:#facc15">Nothing Playing Now</p>
 <audio id="liveAudio" controls style="width:100%"></audio>
-<div class="flex"><button class="green" onclick="playLiveMusic('tilawat')">📖 Tilawat - Quran</button><button class="purple" onclick="playLiveMusic('nasheed')">🎶 Nasheed</button></div>
-<div class="flex"><button class="gold" onclick="playLiveMusic('jazz')">☕ Coffee Jazz</button><button class="blue" onclick="playLiveMusic('lofi')">🎧 Lo-Fi Chill</button></div>
+<div id="musicResults" style="max-height:220px;overflow:auto;margin-top:8px"></div>
+<hr>
+<div class="flex"><button class="green" onclick="playLiveMusic('tilawat')">📖 Tilawat</button><button class="purple" onclick="playLiveMusic('nasheed')">🎶 Nasheed</button></div>
+<div class="flex"><button class="gold" onclick="playLiveMusic('jazz')">☕ Coffee Jazz</button><button class="blue" onclick="playLiveMusic('lofi')">🎧 Lo-Fi</button></div>
 <div class="flex"><button class="sec" onclick="playLiveMusic('naat')">🌙 Naat</button><button class="red" onclick="stopLiveMusic()">⏹️ Stop Music</button></div>
 <p style="font-size:12px">Host can play Music / Tilawat in Live - Viewers can listen together!</p>
 </div>
@@ -176,6 +188,7 @@ input,select,textarea{width:100%;padding:11px;margin-top:8px;border:1px solid #d
 
 <div id="tab-jobs" class="hidden"><div class="card">
 <h3>💼 Jobs & 🛠️ Services - Alag Alag Option</h3>
+<div class="easy-tip">Job chahiye? Upar search me likho - Driver, Cook, Plumber...<br>Job deni hai? Neeche Post karo - FREE!</div>
 <div class="flex"><button class="green" onclick="showJobType('job')">💼 Jobs Only</button><button class="blue" onclick="showJobType('service')">🛠️ Services Only</button><button class="sec" onclick="showJobType('all')">Show All</button></div>
 <input id="jobSearch" placeholder="Search Job / Service - e.g. Driver, Plumber, Cook..." oninput="renderJobs()">
 <select id="jobCityFilter" onchange="renderJobs()"><option>All Cities</option><option>Sharjah</option><option>Dubai</option><option>Karachi</option><option>Lahore</option><option>Mumbai</option></select>
@@ -241,7 +254,7 @@ input,select,textarea{width:100%;padding:11px;margin-top:8px;border:1px solid #d
 <div class="support-head"><span>🤖 Coffee Night AI Help</span><span onclick="toggleSupport()" style="cursor:pointer">✖️</span></div>
 <div style="padding:8px">
 <div id="supportChat" style="height:260px;overflow:auto;background:#FFF7ED;padding:8px;border-radius:10px">
-<div class="support-msg ai">👋 Hi! I am Coffee Night AI Assistant! I will help you! Ask me anything about Login, OTP, Game, Live, Coins, Profile!</div>
+<div class="support-msg ai">👋 Hi! I am Coffee Night AI Assistant! I will help you! Ask me anything!</div>
 </div>
 <div style="margin-top:6px">
 <button class="quick-btn" onclick="askSupport('How to Login?')">🔑 Login?</button>
@@ -249,7 +262,7 @@ input,select,textarea{width:100%;padding:11px;margin-top:8px;border:1px solid #d
 <button class="quick-btn" onclick="askSupport('How to play Ludo?')">🎲 Ludo?</button>
 <button class="quick-btn" onclick="askSupport('How to go Live?')">📺 Live?</button>
 <button class="quick-btn" onclick="askSupport('How to earn Coins?')">🪙 Coins?</button>
-<button class="quick-btn" onclick="askSupport('What is Coffee Night?')">☕ About App?</button>
+<button class="quick-btn" onclick="askSupport('How to search song?')">🎵 Song?</button>
 </div>
 <div class="flex"><input id="supportInput" placeholder="Ask me anything..."><button onclick="sendSupport()" style="width:70px">Send</button></div>
 <p style="font-size:11px;text-align:center;color:#888">AI Auto Reply - Instant Help 24/7</p>
@@ -266,103 +279,15 @@ input,select,textarea{width:100%;padding:11px;margin-top:8px;border:1px solid #d
 </div>
 
 <script>
-// ===== AUTO UPDATE SYSTEM - v2.0 - DO NOT DELETE =====
-let APP_VERSION="v2.0";
-let APP_BUILD="20261221-200";
-function checkForUpdate(){
-  let savedVersion=localStorage.getItem('coffeeAppVersion');
-  let savedBuild=localStorage.getItem('coffeeAppBuild');
-  // First time user - save version, no banner
-  if(!savedVersion){
-    localStorage.setItem('coffeeAppVersion',APP_VERSION);
-    localStorage.setItem('coffeeAppBuild',APP_BUILD);
-    return false;
-  }
-  // New version found!
-  if(savedVersion!==APP_VERSION || savedBuild!==APP_BUILD){
-    return true;
-  }
-  return false;
-}
-function showAutoUpdateBanner(){
-  let banner=document.getElementById('updateBanner');
-  if(!banner) return;
-  banner.classList.remove('hidden');
-  let count=5;
-  let cd=document.getElementById('updateCountdown');
-  let timer=setInterval(()=>{
-    count--;
-    if(cd) cd.innerText=count;
-    if(count<=0){
-      clearInterval(timer);
-      applyUpdate();
-    }
-  },1000);
-}
-function applyUpdate(){
-  // Clear old cache, save new version, hard reload
-  localStorage.setItem('coffeeAppVersion',APP_VERSION);
-  localStorage.setItem('coffeeAppBuild',APP_BUILD);
-  localStorage.setItem('coffeeLastUpdate',new Date().toISOString());
-  // Clear caches if any
-  if('caches' in window){
-    caches.keys().then(names=>{names.forEach(n=>caches.delete(n));});
-  }
-  // Unregister old service workers
-  if('serviceWorker' in navigator){
-    navigator.serviceWorker.getRegistrations().then(regs=>{regs.forEach(r=>r.unregister());});
-  }
-  // Hard reload - bypass cache
-  window.location.href = window.location.pathname + '?v=' + APP_BUILD + '&t=' + Date.now();
-}
-function forceCheckUpdate(){
-  if(checkForUpdate()){
-    showAutoUpdateBanner();
-  } else {
-    alert('✅ You are on Latest Version: '+APP_VERSION+' - No Update Needed!');
-  }
-}
-function showUpdateToast(){
-  let toast=document.getElementById('updateToast');
-  let tv=document.getElementById('toastVersion');
-  if(tv) tv.innerText=APP_VERSION;
-  if(toast){
-    toast.classList.remove('hidden');
-    setTimeout(()=>{toast.classList.add('hidden');},4000);
-  }
-}
-// Check update on load + every 30 seconds + when app comes back
-window.addEventListener('load',()=>{
-  setTimeout(()=>{
-    if(checkForUpdate()){
-      showAutoUpdateBanner();
-    } else {
-      // Check if just updated
-      let lastUpdate=localStorage.getItem('coffeeLastUpdate');
-      if(lastUpdate){
-        let diff=Date.now()-new Date(lastUpdate).getTime();
-        if(diff < 10000){ // Updated in last 10 sec
-          showUpdateToast();
-          localStorage.removeItem('coffeeLastUpdate');
-        }
-      }
-    }
-  },1000);
-  // Auto check every 30 sec while app is open
-  setInterval(()=>{
-    // Re-check version from meta tag vs saved - if user has old tab open
-    let metaVer=document.querySelector('meta[name="coffee-version"]')?.getAttribute('content');
-    if(metaVer && metaVer!==localStorage.getItem('coffeeAppVersion')){
-      // Version mismatch - will update on next reload
-    }
-  },30000);
-});
-document.addEventListener('visibilitychange',()=>{
-  if(!document.hidden){
-    if(checkForUpdate()) showAutoUpdateBanner();
-  }
-});
-// ===== END AUTO UPDATE =====
+let APP_VERSION="v2.1";
+let APP_BUILD="20261221-210";
+function checkForUpdate(){let s=localStorage.getItem('coffeeAppVersion');if(!s){localStorage.setItem('coffeeAppVersion',APP_VERSION);localStorage.setItem('coffeeAppBuild',APP_BUILD);return false;}return s!==APP_VERSION;}
+function showAutoUpdateBanner(){let b=document.getElementById('updateBanner');if(!b)return;b.classList.remove('hidden');let c=5;let cd=document.getElementById('updateCountdown');let t=setInterval(()=>{c--;if(cd)cd.innerText=c;if(c<=0){clearInterval(t);applyUpdate();}},1000);}
+function applyUpdate(){localStorage.setItem('coffeeAppVersion',APP_VERSION);localStorage.setItem('coffeeAppBuild',APP_BUILD);localStorage.setItem('coffeeLastUpdate',new Date().toISOString());if('caches' in window){caches.keys().then(n=>{n.forEach(x=>caches.delete(x));});}if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(r=>{r.forEach(x=>x.unregister());});}window.location.href=window.location.pathname+'?v='+APP_BUILD+'&t='+Date.now();}
+function forceCheckUpdate(){if(checkForUpdate())showAutoUpdateBanner();else alert('✅ You are on Latest Version: '+APP_VERSION);}
+function showUpdateToast(){let t=document.getElementById('updateToast');let tv=document.getElementById('toastVersion');if(tv)tv.innerText=APP_VERSION;if(t){t.classList.remove('hidden');setTimeout(()=>{t.classList.add('hidden');},4000);}}
+window.addEventListener('load',()=>{setTimeout(()=>{if(checkForUpdate())showAutoUpdateBanner();else{let lu=localStorage.getItem('coffeeLastUpdate');if(lu){let d=Date.now()-new Date(lu).getTime();if(d<10000){showUpdateToast();localStorage.removeItem('coffeeLastUpdate');}}}},1000);});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden && checkForUpdate())showAutoUpdateBanner();});
 
 let EMAILJS_PUBLIC_KEY="YOUR_PUBLIC_KEY";
 let EMAILJS_SERVICE_ID="YOUR_SERVICE_ID";
@@ -373,16 +298,37 @@ function toggleSupport(){document.getElementById('supportBox').classList.toggle(
 function askSupport(q){document.getElementById('supportInput').value=q;sendSupport();}
 function sendSupport(){let inp=document.getElementById('supportInput');let q=inp.value.trim();if(!q)return;let box=document.getElementById('supportChat');box.innerHTML+=`<div class="support-msg user">${q}</div>`;inp.value='';setTimeout(()=>{box.innerHTML+=`<div class="support-msg ai">${getAIReply(q)}</div>`;box.scrollTop=9999;},700);box.scrollTop=9999;}
 function getAIReply(q){q=q.toLowerCase();
-if(q.includes('job')||q.includes('work'))return "💼 <b>Jobs:</b><br>Go to Jobs & Services Tab > Search Driver, Cook, Helper etc. To Post: Write Title + Salary + City > Post FREE!";
-if(q.includes('login')||q.includes('sign'))return "🔑 <b>How to Login:</b><br>1. Write Your Name + Email<br>2. Tap Send OTP<br>3. Check Email Inbox / Spam - 6 Digit OTP will come<br>4. Enter OTP > Complete Profile (2 Photos) > Done!";
-if(q.includes('otp')||q.includes('code')||q.includes('email'))return "📧 <b>OTP Help:</b><br>OTP goes to YOUR Email - 6 digits, valid 5 minutes.<br>If not coming: Check Spam / Junk folder, Tap Resend OTP!";
-if(q.includes('ludo')||q.includes('game'))return "🎲 <b>How to Play Ludo:</b><br>1. Go to Game Tab > Tap LUDO<br>2. Tap ROLL DICE<br>3. First to reach 30 Wins!";
-if(q.includes('live')||q.includes('screen')||q.includes('camera'))return "📺 <b>How to Go Live:</b><br>1. Go to Live Tab > Tap GO LIVE<br>2. Camera ON: Tap Camera ON to show your face!<br>3. To Share Screen: Tap Share My Screen!";
-if(q.includes('coin')||q.includes('wallet')||q.includes('earn'))return "🪙 <b>How to Earn Coins:</b><br>✅ Daily Bonus: +100 FREE<br>✅ Invite Friend: +200 Coins<br>✅ Win Game Bet: Double Coins!";
-if(q.includes('video')||q.includes('reel'))return "🎥 <b>Short Videos:</b><br>Go to Short Videos Tab > Watch Reels > Like > Upload your own video!";
-if(q.includes('prayer')||q.includes('namaz')||q.includes('qibla'))return "🕌 <b>Prayer Time:</b><br>Go to Prayer Time Tab > Select your City > Fajr, Dhuhr, Asr, Maghrib, Isha times will show!";
-if(q.includes('update'))return "🔄 <b>Auto Update:</b><br>Your App updates AUTOMATICALLY! When new version comes, GREEN banner will show and auto update in 5 seconds. Or tap Check for Update in Home!";
-return "🤖 I understand! Ask me: Login, OTP, Jobs, Videos, Prayer, Ludo, Live, Coins, Update!";
+if(q.includes('song')||q.includes('music')||q.includes('gaana'))return "🎵 <b>Music Search:</b><br>Go to Live > Music Search me song ka naam likho - e.g. Atif Aslam > Search dabao > Song pe tap karo > Play ho jayega!";
+if(q.includes('camera')||q.includes('live'))return "📺 <b>Live + Camera:</b><br>1. GO LIVE dabao<br>2. Camera ON dabao > Allow dabao<br>3. iPhone me na khule to: Settings > Safari > Camera > Allow > App dobara kholo!";
+if(q.includes('screen'))return "🖥️ <b>Screen Share:</b><br>Android / Laptop: Share My Screen button se hoga.<br>iPhone: Control Center > Screen Recording se hoga - Browser se nahi hota!";
+if(q.includes('job'))return "💼 <b>Jobs:</b><br>Jobs Tab me search karo - Driver, Cook, Plumber etc. Post FREE hai!";
+if(q.includes('login'))return "🔑 <b>Login:</b><br>Name + Email > Send OTP > OTP Email se likho > Done!";
+if(q.includes('otp'))return "📧 <b>OTP:</b><br>OTP Email me aata hai - Spam bhi check karo - 5 minute valid!";
+return "🤖 Ask me: Login, OTP, Jobs, Song, Live, Camera, Screen Share, Coins!";
+}
+// NEW: MUSIC SEARCH - Search Any Song - Uses iTunes Free API
+let searchedSongs=[];
+async function searchMusic(){
+  let q=document.getElementById('musicSearchInput').value.trim();
+  if(!q) return alert('Song ka naam likho - e.g. Atif Aslam');
+  let box=document.getElementById('musicResults');
+  box.innerHTML='<p style="color:#fff">🔍 Searching Songs... Please Wait...</p>';
+  try{
+    let res=await fetch('https://itunes.apple.com/search?term='+encodeURIComponent(q)+'&media=music&limit=8');
+    let data=await res.json();
+    searchedSongs=data.results||[];
+    if(!searchedSongs.length){box.innerHTML='<p style="color:#fff">No song found - Try another name - e.g. Arijit Singh</p>';return;}
+    box.innerHTML=searchedSongs.map((s,i)=>`<div class="song-row" onclick="playSearchedSong(${i})"><img src="${s.artworkUrl100}"><div style="flex:1"><b>${s.trackName}</b><br><small>${s.artistName}</small></div><button style="width:70px;background:#16a34a">▶️ Play</button></div>`).join('');
+  }catch(e){
+    box.innerHTML='<p style="color:#fff">Internet slow hai - Dobara try karo! Ya neeche Tilawat / Nasheed / Jazz dabao!</p>';
+  }
+}
+function quickMusic(q){document.getElementById('musicSearchInput').value=q;searchMusic();}
+function playSearchedSong(i){
+  let s=searchedSongs[i];if(!s)return;
+  let a=document.getElementById('liveAudio');a.src=s.previewUrl;a.play();
+  document.getElementById('nowPlaying').innerText='▶️ Now Playing: '+s.trackName+' - '+s.artistName;
+  document.getElementById('liveChatBox').innerHTML+='<div class="msg" style="background:#fef3c7">🎵 Host is playing: '+s.trackName+' - '+s.artistName+'</div>';
 }
 let jobsListData=[
 {type:'job',title:'Need Driver - Sharjah to Dubai',salary:'3000 AED',city:'Sharjah',phone:'+971501234567',desc:'Daily Sharjah to Dubai, Must have License'},
@@ -507,18 +453,40 @@ function renderEvents(){document.getElementById('eventList').innerHTML=eventsLis
 function joinEvent(i){if(eventsList[i].joined){alert('Already Joined!');return;}eventsList[i].joined=true;eventsList[i].members.push('You');renderEvents();alert('✅ Joined!');}
 function removeMember(i){if(eventsList[i].members.length>1){eventsList[i].members.pop();renderEvents();alert('Member Removed - Removed by Host');}else alert('No member');}
 function cancelEvent(i){if(confirm('Do you want to Cancel Event? Host Only')){eventsList.splice(i,1);renderEvents();alert('Event Cancelled by Host');}}
-function goLive(){liveOn=true;viewers=Math.floor(Math.random()*50)+10;document.getElementById('liveStatus').innerText='🔴 LIVE NOW - You are Live!';document.getElementById('liveViewers').innerText='👁️ Viewers: '+viewers;document.getElementById('liveVideo').innerText='🔴 LIVE';document.getElementById('liveChatBox').innerHTML+='<div class="msg">System: Live Started! 🎉</div>';alert('🔴 You are LIVE now! Now you can turn ON Camera if you want!');}
-async function startCamera(){if(!liveOn)return alert('First tap GO LIVE!');try{if(camStream){camStream.getTracks().forEach(t=>t.stop());}camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:camFacing},audio:true});let v=document.getElementById('camVideo');v.srcObject=camStream;v.style.display='block';document.getElementById('liveVideo').style.display='none';document.getElementById('screenVideo').style.display='none';document.getElementById('camStatus').innerText='🟢 CAMERA ON - Your face is LIVE! Everyone can see you!';document.getElementById('liveChatBox').innerHTML+='<div class="msg">📹 Host turned ON Camera!</div>';}catch(e){alert('Allow Camera Permission! Tap Allow when phone asks!');}}
+function goLive(){liveOn=true;viewers=Math.floor(Math.random()*50)+10;document.getElementById('liveStatus').innerText='🔴 LIVE NOW - You are Live!';document.getElementById('liveViewers').innerText='👁️ Viewers: '+viewers;document.getElementById('liveVideo').innerText='🔴 LIVE';document.getElementById('liveChatBox').innerHTML+='<div class="msg">System: Live Started! 🎉</div>';alert('🔴 You are LIVE now! Now tap Camera ON - Step 2!');}
+// FIXED CAMERA - EASY + iPhone Help
+async function startCamera(){
+  if(!liveOn) return alert('First tap GO LIVE - Step 1!');
+  let isIPhone=/iPhone|iPad|iPod/i.test(navigator.userAgent);
+  try{
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+      document.getElementById('iphoneCamHelp').classList.remove('hidden');
+      alert(isIPhone?'iPhone Fix: Settings > Safari > Camera > Allow!':'Your browser does not support Camera - Use Chrome / Safari!');
+      return;
+    }
+    if(camStream){camStream.getTracks().forEach(t=>t.stop());}
+    camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:camFacing},audio:true});
+    let v=document.getElementById('camVideo');v.srcObject=camStream;v.style.display='block';document.getElementById('liveVideo').style.display='none';document.getElementById('screenVideo').style.display='none';document.getElementById('iphoneCamHelp').classList.add('hidden');document.getElementById('camStatus').innerText='🟢 CAMERA ON - Your face is LIVE! Everyone can see you!';document.getElementById('liveChatBox').innerHTML+='<div class="msg">📹 Host turned ON Camera!</div>';
+  }catch(e){
+    document.getElementById('iphoneCamHelp').classList.remove('hidden');
+    if(isIPhone) alert('📱 iPhone Fix:\n1. Go to Settings > Safari > Camera > Allow\n2. Settings > Safari > Microphone > Allow\n3. Close App and Open Again\n4. Tap Camera ON > Tap Allow!');
+    else alert('Camera Blocked! Tap Allow when phone asks! Or go to Browser Settings > Site Settings > Camera > Allow!');
+  }
+}
 function stopCamera(){if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null;}let v=document.getElementById('camVideo');v.srcObject=null;v.style.display='none';document.getElementById('liveVideo').style.display='flex';document.getElementById('camStatus').innerText='📹 Camera is OFF - Tap Camera ON if you want to show your face!';}
-async function switchCamera(){camFacing=(camFacing==='user'?'environment':'user');if(!camStream)return alert('First tap Camera ON!');await startCamera();alert('Camera Switched to '+(camFacing==='user'?'Front Selfie Camera':'Back Camera')); }
+async function switchCamera(){camFacing=(camFacing==='user'?'environment':'user');if(!camStream)return alert('First tap Camera ON - Step 2!');await startCamera();alert('Camera Switched to '+(camFacing==='user'?'Front Selfie Camera':'Back Camera'));}
 function toggleMic(){if(!camStream)return alert('First tap Camera ON!');micOn=!micOn;camStream.getAudioTracks().forEach(t=>t.enabled=micOn);alert(micOn?'🎤 Mic ON - Everyone can hear you!':'🔇 Mic OFF - Muted!');}
-async function screenShare(){if(!liveOn)return alert('First tap GO LIVE!');try{if(!navigator.mediaDevices.getDisplayMedia){alert('Screen Share is not supported in this browser. Use Chrome on Android / Laptop. On iPhone, use Screen Recording from Control Center!');return;}screenStream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:true});let v=document.getElementById('screenVideo');v.srcObject=screenStream;v.style.display='block';document.getElementById('liveVideo').style.display='none';document.getElementById('camVideo').style.display='none';document.getElementById('screenStatus').innerText='🟢 SCREEN SHARING LIVE - Everyone can see your screen!';document.getElementById('liveChatBox').innerHTML+='<div class="msg">🖥️ Host started Screen Share!</div>';screenStream.getVideoTracks()[0].onended=()=>{stopScreenShare();};}catch(e){alert('Screen Share Cancelled / Not Allowed');}}
+async function screenShare(){
+  let isIPhone=/iPhone|iPad|iPod/i.test(navigator.userAgent);
+  if(isIPhone){alert('📱 iPhone Screen Share:\n1. Swipe Down from Top Right - Control Center\n2. Tap Screen Recording Button (Circle)\n3. Select Coffee Night\nDone! Browser se iPhone me Screen Share nahi hota!');return;}
+  if(!liveOn)return alert('First tap GO LIVE!');
+  try{if(!navigator.mediaDevices.getDisplayMedia){alert('Use Chrome on Android / Laptop for Screen Share!');return;}screenStream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:true});let v=document.getElementById('screenVideo');v.srcObject=screenStream;v.style.display='block';document.getElementById('liveVideo').style.display='none';document.getElementById('camVideo').style.display='none';document.getElementById('screenStatus').innerText='🟢 SCREEN SHARING LIVE - Everyone can see your screen!';document.getElementById('liveChatBox').innerHTML+='<div class="msg">🖥️ Host started Screen Share!</div>';screenStream.getVideoTracks()[0].onended=()=>{stopScreenShare();};}catch(e){alert('Screen Share Cancelled / Not Allowed');}}
 function stopScreenShare(){if(screenStream){screenStream.getTracks().forEach(t=>t.stop());screenStream=null;}let v=document.getElementById('screenVideo');v.srcObject=null;v.style.display='none';document.getElementById('liveVideo').style.display='flex';document.getElementById('screenStatus').innerText='Screen Share is OFF';}
 function stopLive(){liveOn=false;stopLiveMusic();stopScreenShare();stopCamera();document.getElementById('liveStatus').innerText='Offline';document.getElementById('liveVideo').innerText='☕📹';document.getElementById('liveVideo').style.display='flex';alert('Live Stopped');}
 function pickOnCall(){if(!liveOn)return alert('First tap Go Live!');let p=people[Math.floor(Math.random()*people.length)];alert('📞 '+p.name+' added to Call!');document.getElementById('liveChatBox').innerHTML+='<div class="msg">📞 '+p.name+' joined Live on Call!</div>';}
 function sendLiveChat(){let i=document.getElementById('liveChatInput');if(!i.value)return;document.getElementById('liveChatBox').innerHTML+=`<div class="msg me">You: ${translateText(i.value)}</div>`;i.value='';setTimeout(()=>{document.getElementById('liveChatBox').innerHTML+=`<div class="msg">Viewer: Nice Live! ❤️ ${translateText('Nice')}</div>`;},1000);}
 function sendGift(giftName,giftCoins){if(walletBalance<giftCoins) return alert('Coins finished! First Recharge from Wallet!');walletBalance-=giftCoins;totalGiftsCount++;totalGiftCoins+=giftCoins;updateWalletUI();document.getElementById('totalGifts').innerText=totalGiftsCount;document.getElementById('giftCoins').innerText=totalGiftCoins;let bigEmoji=giftName.includes('Lion')?'🦁':giftName.includes('Crown')?'👑':giftName.includes('Diamond')?'💎':giftName.includes('Coffee')?'☕':'🌹';let overlay=document.getElementById('giftOverlay');overlay.classList.remove('hidden');overlay.style.display='flex';overlay.classList.add('gift-flash');document.getElementById('giftBigEmoji').innerText=bigEmoji;document.getElementById('giftBigText').innerText='YOU SENT '+giftName.toUpperCase()+'!';document.getElementById('giftCoinsText').innerText='🪙 '+giftCoins+' Coins Gift!';document.getElementById('liveChatBox').innerHTML+=`<div class="msg" style="background:#fef3c7;border:2px solid #f59e0b">🎁 YOU sent ${giftName} - ${giftCoins} Coins!</div>`;if(navigator.vibrate) navigator.vibrate([200,100,200]);setTimeout(()=>{overlay.classList.add('hidden');overlay.style.display='none';overlay.classList.remove('gift-flash');document.getElementById('giftStatus').innerText='🎉 '+giftName+' Sent! Live host is Impressed!';},3000);}
-function getLocation(){if(!navigator.geolocation)return alert('GPS not found');document.getElementById('locText').innerText='Getting GPS...';navigator.geolocation.getCurrentPosition(async p=>{let lat=p.coords.latitude,lon=p.coords.longitude;myLat=lat;myLon=lon;document.getElementById('locText').innerText=`Real Location: ${lat.toFixed(4)}, ${lon.toFixed(4)}`;if(myMap){myMap.remove();myMap=null;}myMap=L.map('map').setView([lat,lon],13);L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{maxZoom:19}).addTo(myMap);L.marker([lat,lon]).addTo(myMap).bindPopup('You are here').openPopup();try{let q=`[out:json][timeout:15];(node["amenity"="cafe"](around:5000,${lat},${lon}););out 20;`;let res=await fetch('https://overpass-api.de/api/interpreter?data='+encodeURIComponent(q));let data=await res.json();nearbyShops=(data.elements||[]).map(e=>({name:(e.tags&&e.tags.name)||'Coffee Shop',lat:e.lat,lon:e.lon,dist:calcDist(lat,lon,e.lat,e.lon)}));if(!nearbyShops.length)nearbyShops=[{name:'Local Coffee Shop',lat:lat+0.005,lon:lon+0.005,dist:'0.6'}];}catch(e){nearbyShops=[{name:'Coffee Shop Near You',lat:lat+0.005,lon:lon+0.005,dist:'0.6'}];}nearbyShops.forEach(s=>L.marker([s.lat,s.lon]).addTo(myMap).bindPopup('☕ '+s.name));renderShops();},()=>alert('Allow location'));}
+function getLocation(){if(!navigator.geolocation)return alert('GPS not found');document.getElementById('locText').innerText='Getting GPS...';navigator.geolocation.getCurrentPosition(async p=>{let lat=p.coords.latitude,lon=p.coords.longitude;myLat=lat;myLon=lon;document.getElementById('locText').innerText=`Real Location: ${lat.toFixed(4)}, ${lon.toFixed(4)}`;if(myMap){myMap.remove();myMap=null;}myMap=L.map('map').setView([lat,lon],13);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(myMap);L.marker([lat,lon]).addTo(myMap).bindPopup('You are here').openPopup();try{let q=`[out:json][timeout:15];(node["amenity"="cafe"](around:5000,${lat},${lon}););out 20;`;let res=await fetch('https://overpass-api.de/api/interpreter?data='+encodeURIComponent(q));let data=await res.json();nearbyShops=(data.elements||[]).map(e=>({name:(e.tags&&e.tags.name)||'Coffee Shop',lat:e.lat,lon:e.lon,dist:calcDist(lat,lon,e.lat,e.lon)}));if(!nearbyShops.length)nearbyShops=[{name:'Local Coffee Shop',lat:lat+0.005,lon:lon+0.005,dist:'0.6'}];}catch(e){nearbyShops=[{name:'Coffee Shop Near You',lat:lat+0.005,lon:lon+0.005,dist:'0.6'}];}nearbyShops.forEach(s=>L.marker([s.lat,s.lon]).addTo(myMap).bindPopup('☕ '+s.name));renderShops();},()=>alert('Allow location - Tap Allow when phone asks!'));}
 </script>
 </body>
 </html>
