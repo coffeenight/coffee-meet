@@ -4,8 +4,12 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Coffee Meet - FULL FINAL Super App</title>
 <meta name="theme-color" content="#6F4E37">
-<meta name="coffee-version" content="v1.9">
-<link rel="manifest" href='data:application/manifest+json,[STRIPPED] Night","short_name":"Coffee Night","display":"standalone","background_color":"%23FFF7ED","theme_color":"%236F4E37","start_url":".","icons":[{"src":"data:image/svg+xml,[STRIPPED]","sizes":"512x512","type":"image/svg+xml"}]}'>
+<!-- AUTO UPDATE - NO CACHE -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="coffee-version" content="v2.0">
+<link rel="manifest" href='data:application/manifest+json,[STRIPPED] Night","short_name":"Coffee Night","display":"standalone","background_color":"%23FFF7ED","theme_color":"%236F4E37","start_url":".?v=2.0","icons":[{"src":"data:image/svg+xml,[STRIPPED]","sizes":"512x512","type":"image/svg+xml"}]}'>
 <link rel="apple-touch-icon" href="data:image/svg+xml,[STRIPPED]">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Coffee Night">
@@ -60,14 +64,18 @@ input,select,textarea{width:100%;padding:11px;margin-top:8px;border:1px solid #d
 @keyframes giftPop{from{transform:scale(1) rotate(-5deg)}to{transform:scale(1.25) rotate(5deg)}}
 @keyframes flashBg{0%{background:rgba(220,38,38,0.9)}25%{background:rgba(245,158,11,0.9)}50%{background:rgba(37,99,235,0.9)}75%{background:rgba(124,58,237,0.9)}100%{background:rgba(22,163,74,0.9)}}
 .gift-flash{animation:flashBg 0.4s infinite}
+@keyframes autoUpdatePulse{0%{transform:scale(1)}50%{transform:scale(1.02)}100%{transform:scale(1)}}
+.auto-update-banner{animation:autoUpdatePulse 1s infinite}
 </style>
 </head>
 <body>
-<div id="updateBanner" class="hidden" style="background:#16a34a;color:#fff;padding:14px;text-align:center;font-weight:900;position:sticky;top:0;z-index:9999">🎉 NEW UPDATE IS HERE! New Feature Added! <button onclick="applyUpdate()" style="background:#fff;color:#16a34a;width:auto;margin:0 0 0 10px;padding:8px 16px">🔄 UPDATE NOW</button></div>
-<header>☕ Coffee Meet - Super App <span style="font-size:12px">v1.9 FULL FINAL</span></header>
+<!-- AUTO UPDATE BANNER - Will show automatically when new version comes -->
+<div id="updateBanner" class="hidden auto-update-banner" style="background:#16a34a;color:#fff;padding:16px;text-align:center;font-weight:900;position:fixed;top:0;left:0;width:100%;z-index:10000;box-shadow:0 4px 15px rgba(0,0,0,0.3)">🎉 NEW UPDATE IS HERE! Auto Updating in <span id="updateCountdown">3</span>... <button onclick="applyUpdate()" style="background:#fff;color:#16a34a;width:auto;margin:0 0 0 10px;padding:8px 16px">🔄 UPDATE NOW</button></div>
+<div id="updateToast" class="hidden" style="position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:12px 18px;border-radius:20px;z-index:10000;font-size:13px;font-weight:700;box-shadow:0 4px 15px rgba(0,0,0,0.4)">✅ App Updated to <span id="toastVersion"></span> - New Features Added!</div>
+
+<header>☕ Coffee Meet - Super App <span style="font-size:12px">v2.0 AUTO UPDATE</span></header>
 <div class="lang-bar">🌍 Language: <select id="appLang" onchange="changeLang()" style="width:160px;margin:0;padding:6px"><option value="en">English</option><option value="ur">Urdu</option><option value="hi">Hindi</option><option value="ar">Arabic</option><option value="ps">Pashto</option><option value="pa">Punjabi</option><option value="sd">Sindhi</option><option value="tr">Turkish</option></select> <span id="langNote">All App will show in your Language</span> | <button onclick="sosAlert()" class="sos-btn" style="width:auto;margin:0;padding:6px 12px!important;font-size:13px">🚨 SOS</button></div>
 
-<!-- NEW: GLOBAL SEARCH -->
 <div class="search-box">
 <b>🔍 Search Anything:</b>
 <input id="globalSearch" placeholder="Search Job, Service, Person, Video, Bazar, Event..." oninput="globalSearchNow()">
@@ -110,11 +118,10 @@ input,select,textarea{width:100%;padding:11px;margin-top:8px;border:1px solid #d
 <input type="file" id="changePicInput" accept="image/*" style="display:none" onchange="changeProfilePic(event)">
 <div class="flex"><button class="blue" onclick="document.getElementById('changePicInput').click()">📸 Change Profile Photo</button><button class="sec" onclick="document.getElementById('changePicInput2').click()">🖼️ Change Photo 2</button></div>
 <input type="file" id="changePicInput2" accept="image/*" style="display:none" onchange="changeProfilePic2(event)">
-<p style="font-size:12px;text-align:center">You can change your profile photo anytime!</p>
+<p style="font-size:12px;text-align:center">You can change your profile photo anytime! | App Version: <b id="showVersion">v2.0</b> | <span onclick="forceCheckUpdate()" style="color:#2563eb;cursor:pointer;text-decoration:underline">Check for Update</span></p>
 <div class="flex" style="margin-top:10px"><button onclick="showTab('home')">🏠 Home</button><button onclick="showTab('people')">👥 People</button><button onclick="showTab('friends')">❤️ Friends (<span id="friendCount">0</span>)</button></div>
 <div class="flex" style="margin-top:8px"><button onclick="showTab('chat')">💬 Chat</button><button onclick="showTab('room')">🔐 Room</button><button class="blue" onclick="showTab('game')">🎮 Game</button></div>
 <div class="flex" style="margin-top:8px"><button class="gold" onclick="showTab('bazar')">🛍️ Friday Bazar</button><button class="purple" onclick="showTab('event')">🎉 Event</button><button class="red" onclick="showTab('live')">📺 Live</button></div>
-<!-- NEW 3 TABS -->
 <div class="flex" style="margin-top:8px"><button class="green" onclick="showTab('jobs')">💼 Jobs & Services</button><button class="red" onclick="showTab('videos')">🎥 Short Videos</button><button class="green" onclick="showTab('prayer')">🕌 Prayer Time</button></div>
 </div>
 
@@ -167,7 +174,6 @@ input,select,textarea{width:100%;padding:11px;margin-top:8px;border:1px solid #d
 <p>🎁 Total Gifts: <span id="totalGifts">0</span> | 💰 Gift Coins Earned: <span id="giftCoins">0</span></p>
 <hr><b>Live Comments (Auto Translate):</b><div class="chatbox" id="liveChatBox"><p>No comments yet.</p></div><div class="flex"><input id="liveChatInput" placeholder="Comment..."><button onclick="sendLiveChat()" style="width:80px">Send</button></div></div></div>
 
-<!-- NEW TAB 1: JOBS & SERVICES -->
 <div id="tab-jobs" class="hidden"><div class="card">
 <h3>💼 Jobs & 🛠️ Services - Alag Alag Option</h3>
 <div class="flex"><button class="green" onclick="showJobType('job')">💼 Jobs Only</button><button class="blue" onclick="showJobType('service')">🛠️ Services Only</button><button class="sec" onclick="showJobType('all')">Show All</button></div>
@@ -186,7 +192,6 @@ input,select,textarea{width:100%;padding:11px;margin-top:8px;border:1px solid #d
 <div id="jobsList"></div>
 </div></div>
 
-<!-- NEW TAB 2: SHORT VIDEOS -->
 <div id="tab-videos" class="hidden"><div class="card">
 <h3>🎥 Short Videos - Reels</h3>
 <input id="videoSearch" placeholder="Search Video - e.g. Coffee, Funny, Nasheed..." oninput="renderVideos()">
@@ -201,7 +206,6 @@ input,select,textarea{width:100%;padding:11px;margin-top:8px;border:1px solid #d
 <div id="videosList"></div>
 </div></div>
 
-<!-- NEW TAB 3: PRAYER TIME -->
 <div id="tab-prayer" class="hidden"><div class="card">
 <div class="prayer-box">
 <h3 style="margin:0">🕌 Prayer Times</h3>
@@ -262,6 +266,104 @@ input,select,textarea{width:100%;padding:11px;margin-top:8px;border:1px solid #d
 </div>
 
 <script>
+// ===== AUTO UPDATE SYSTEM - v2.0 - DO NOT DELETE =====
+let APP_VERSION="v2.0";
+let APP_BUILD="20261221-200";
+function checkForUpdate(){
+  let savedVersion=localStorage.getItem('coffeeAppVersion');
+  let savedBuild=localStorage.getItem('coffeeAppBuild');
+  // First time user - save version, no banner
+  if(!savedVersion){
+    localStorage.setItem('coffeeAppVersion',APP_VERSION);
+    localStorage.setItem('coffeeAppBuild',APP_BUILD);
+    return false;
+  }
+  // New version found!
+  if(savedVersion!==APP_VERSION || savedBuild!==APP_BUILD){
+    return true;
+  }
+  return false;
+}
+function showAutoUpdateBanner(){
+  let banner=document.getElementById('updateBanner');
+  if(!banner) return;
+  banner.classList.remove('hidden');
+  let count=5;
+  let cd=document.getElementById('updateCountdown');
+  let timer=setInterval(()=>{
+    count--;
+    if(cd) cd.innerText=count;
+    if(count<=0){
+      clearInterval(timer);
+      applyUpdate();
+    }
+  },1000);
+}
+function applyUpdate(){
+  // Clear old cache, save new version, hard reload
+  localStorage.setItem('coffeeAppVersion',APP_VERSION);
+  localStorage.setItem('coffeeAppBuild',APP_BUILD);
+  localStorage.setItem('coffeeLastUpdate',new Date().toISOString());
+  // Clear caches if any
+  if('caches' in window){
+    caches.keys().then(names=>{names.forEach(n=>caches.delete(n));});
+  }
+  // Unregister old service workers
+  if('serviceWorker' in navigator){
+    navigator.serviceWorker.getRegistrations().then(regs=>{regs.forEach(r=>r.unregister());});
+  }
+  // Hard reload - bypass cache
+  window.location.href = window.location.pathname + '?v=' + APP_BUILD + '&t=' + Date.now();
+}
+function forceCheckUpdate(){
+  if(checkForUpdate()){
+    showAutoUpdateBanner();
+  } else {
+    alert('✅ You are on Latest Version: '+APP_VERSION+' - No Update Needed!');
+  }
+}
+function showUpdateToast(){
+  let toast=document.getElementById('updateToast');
+  let tv=document.getElementById('toastVersion');
+  if(tv) tv.innerText=APP_VERSION;
+  if(toast){
+    toast.classList.remove('hidden');
+    setTimeout(()=>{toast.classList.add('hidden');},4000);
+  }
+}
+// Check update on load + every 30 seconds + when app comes back
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    if(checkForUpdate()){
+      showAutoUpdateBanner();
+    } else {
+      // Check if just updated
+      let lastUpdate=localStorage.getItem('coffeeLastUpdate');
+      if(lastUpdate){
+        let diff=Date.now()-new Date(lastUpdate).getTime();
+        if(diff < 10000){ // Updated in last 10 sec
+          showUpdateToast();
+          localStorage.removeItem('coffeeLastUpdate');
+        }
+      }
+    }
+  },1000);
+  // Auto check every 30 sec while app is open
+  setInterval(()=>{
+    // Re-check version from meta tag vs saved - if user has old tab open
+    let metaVer=document.querySelector('meta[name="coffee-version"]')?.getAttribute('content');
+    if(metaVer && metaVer!==localStorage.getItem('coffeeAppVersion')){
+      // Version mismatch - will update on next reload
+    }
+  },30000);
+});
+document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden){
+    if(checkForUpdate()) showAutoUpdateBanner();
+  }
+});
+// ===== END AUTO UPDATE =====
+
 let EMAILJS_PUBLIC_KEY="YOUR_PUBLIC_KEY";
 let EMAILJS_SERVICE_ID="YOUR_SERVICE_ID";
 let EMAILJS_TEMPLATE_ID="YOUR_TEMPLATE_ID";
@@ -271,18 +373,17 @@ function toggleSupport(){document.getElementById('supportBox').classList.toggle(
 function askSupport(q){document.getElementById('supportInput').value=q;sendSupport();}
 function sendSupport(){let inp=document.getElementById('supportInput');let q=inp.value.trim();if(!q)return;let box=document.getElementById('supportChat');box.innerHTML+=`<div class="support-msg user">${q}</div>`;inp.value='';setTimeout(()=>{box.innerHTML+=`<div class="support-msg ai">${getAIReply(q)}</div>`;box.scrollTop=9999;},700);box.scrollTop=9999;}
 function getAIReply(q){q=q.toLowerCase();
-if(q.includes('job')||q.includes('work'))return "💼 <b>Jobs:</b><br>Go to Jobs & Services Tab > Search Driver, Cook, Helper etc. To Post: Write Title + Salary + City > Post FREE! Anyone can Apply via WhatsApp!";
+if(q.includes('job')||q.includes('work'))return "💼 <b>Jobs:</b><br>Go to Jobs & Services Tab > Search Driver, Cook, Helper etc. To Post: Write Title + Salary + City > Post FREE!";
 if(q.includes('login')||q.includes('sign'))return "🔑 <b>How to Login:</b><br>1. Write Your Name + Email<br>2. Tap Send OTP<br>3. Check Email Inbox / Spam - 6 Digit OTP will come<br>4. Enter OTP > Complete Profile (2 Photos) > Done!";
 if(q.includes('otp')||q.includes('code')||q.includes('email'))return "📧 <b>OTP Help:</b><br>OTP goes to YOUR Email - 6 digits, valid 5 minutes.<br>If not coming: Check Spam / Junk folder, Tap Resend OTP!";
 if(q.includes('ludo')||q.includes('game'))return "🎲 <b>How to Play Ludo:</b><br>1. Go to Game Tab > Tap LUDO<br>2. Tap ROLL DICE<br>3. First to reach 30 Wins!";
 if(q.includes('live')||q.includes('screen')||q.includes('camera'))return "📺 <b>How to Go Live:</b><br>1. Go to Live Tab > Tap GO LIVE<br>2. Camera ON: Tap Camera ON to show your face!<br>3. To Share Screen: Tap Share My Screen!";
 if(q.includes('coin')||q.includes('wallet')||q.includes('earn'))return "🪙 <b>How to Earn Coins:</b><br>✅ Daily Bonus: +100 FREE<br>✅ Invite Friend: +200 Coins<br>✅ Win Game Bet: Double Coins!";
-if(q.includes('video')||q.includes('reel'))return "🎥 <b>Short Videos:</b><br>Go to Short Videos Tab > Watch Reels > Like > Upload your own video from phone!";
-if(q.includes('prayer')||q.includes('namaz')||q.includes('qibla'))return "🕌 <b>Prayer Time:</b><br>Go to Prayer Time Tab > Select your City > Fajr, Dhuhr, Asr, Maghrib, Isha times will show! Tap Find My Qibla for direction!";
-if(q.includes('profile')||q.includes('photo'))return "📸 <b>Profile Help:</b><br>You can Change Profile Photo anytime! Go to Home > Change Profile Photo!";
-return "🤖 I understand! Ask me: Login, OTP, Jobs, Videos, Prayer, Ludo, Live, Coins!";
+if(q.includes('video')||q.includes('reel'))return "🎥 <b>Short Videos:</b><br>Go to Short Videos Tab > Watch Reels > Like > Upload your own video!";
+if(q.includes('prayer')||q.includes('namaz')||q.includes('qibla'))return "🕌 <b>Prayer Time:</b><br>Go to Prayer Time Tab > Select your City > Fajr, Dhuhr, Asr, Maghrib, Isha times will show!";
+if(q.includes('update'))return "🔄 <b>Auto Update:</b><br>Your App updates AUTOMATICALLY! When new version comes, GREEN banner will show and auto update in 5 seconds. Or tap Check for Update in Home!";
+return "🤖 I understand! Ask me: Login, OTP, Jobs, Videos, Prayer, Ludo, Live, Coins, Update!";
 }
-// NEW: GLOBAL SEARCH + JOBS + VIDEOS + PRAYER
 let jobsListData=[
 {type:'job',title:'Need Driver - Sharjah to Dubai',salary:'3000 AED',city:'Sharjah',phone:'+971501234567',desc:'Daily Sharjah to Dubai, Must have License'},
 {type:'job',title:'Need Cook - Pakistani Food',salary:'2500 AED',city:'Dubai',phone:'+971501234568',desc:'Family home, Pakistani Cook needed'},
@@ -314,13 +415,12 @@ function likeVideo(i){videosData[i].likes++;renderVideos();}
 function uploadVideo(e){let f=e.target.files[0];if(!f)return;let url=URL.createObjectURL(f);let title=document.getElementById('videoTitle').value||'My Video';videosData.unshift({title:title,cat:document.getElementById('videoCat').value,likes:0,url:url,user:'You'});renderVideos();alert('✅ Video Uploaded! Now in Reels!');}
 let prayerData={Sharjah:{Fajr:'05:15 AM',Dhuhr:'12:30 PM',Asr:'03:45 PM',Maghrib:'06:05 PM',Isha:'07:35 PM',qibla:'Qibla is North-West - 315°'},Dubai:{Fajr:'05:14 AM',Dhuhr:'12:29 PM',Asr:'03:44 PM',Maghrib:'06:04 PM',Isha:'07:34 PM',qibla:'Qibla is North-West - 315°'},'Abu Dhabi':{Fajr:'05:18 AM',Dhuhr:'12:33 PM',Asr:'03:48 PM',Maghrib:'06:08 PM',Isha:'07:38 PM',qibla:'Qibla is North-West - 318°'},Karachi:{Fajr:'05:30 AM',Dhuhr:'12:35 PM',Asr:'04:00 PM',Maghrib:'06:20 PM',Isha:'07:45 PM',qibla:'Qibla is West - 270°'},Lahore:{Fajr:'05:10 AM',Dhuhr:'12:15 PM',Asr:'03:50 PM',Maghrib:'06:00 PM',Isha:'07:30 PM',qibla:'Qibla is South-West - 230°'},Mumbai:{Fajr:'05:35 AM',Dhuhr:'12:45 PM',Asr:'04:10 PM',Maghrib:'06:35 PM',Isha:'07:55 PM',qibla:'Qibla is North-West - 295°'},Makkah:{Fajr:'05:05 AM',Dhuhr:'12:20 PM',Asr:'03:35 PM',Maghrib:'05:55 PM',Isha:'07:25 PM',qibla:'Qibla is Here - You are in Makkah!'}};
 function updatePrayer(){let city=document.getElementById('prayerCity').value;let d=prayerData[city]||prayerData['Sharjah'];document.getElementById('pFajr').innerText=d.Fajr;document.getElementById('pDhuhr').innerText=d.Dhuhr;document.getElementById('pAsr').innerText=d.Asr;document.getElementById('pMaghrib').innerText=d.Maghrib;document.getElementById('pIsha').innerText=d.Isha;document.getElementById('pNext').innerText='Maghrib - '+d.Maghrib;document.getElementById('qiblaText').innerText=d.qibla;document.getElementById('prayerDate').innerText=new Date().toDateString()+' - '+city;}
-function findQibla(){if(window.DeviceOrientationEvent){alert('🧭 Hold phone flat and rotate slowly - Arrow will point to Qibla! Qibla is North-West from UAE!');}else{alert('🧭 Qibla is North-West from UAE - 315°');}document.getElementById('qiblaArrow').innerText='↖️';}
+function findQibla(){alert('🧭 Hold phone flat and rotate slowly - Arrow will point to Qibla! Qibla is North-West from UAE!');document.getElementById('qiblaArrow').innerText='↖️';}
 let deferredPrompt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;document.getElementById('installNote').innerText='✅ Ready! Tap Button and Install!';});
 async function installApp(){if(deferredPrompt){deferredPrompt.prompt();let r=await deferredPrompt.userChoice;if(r.outcome==='accepted'){document.getElementById('installCard').innerHTML='<h2>✅ Installed! Check Home Screen! ☕</h2>';}deferredPrompt=null;return;}if(/iPhone|iPad|iPod/i.test(navigator.userAgent)){alert('iPhone: Tap Share > Add to Home Screen!');return;}alert('Chrome: Tap 3 dots > Add to Home Screen / Install App!');}
 window.addEventListener('appinstalled',()=>{document.getElementById('installCard').innerHTML='<h2>✅ Coffee Night Installed! 🎉</h2>';});
 if(window.matchMedia('(display-mode: standalone)').matches){let c=document.getElementById('installCard');if(c)c.style.display='none';}
-let APP_VERSION="v1.9";
 let myPics=[null,null,null],currentChat=null,currentProfile=null,blocked={},friends={},chats={},myCount=0,myMap=null,myLat=0,myLon=0,nearbyShops=[],mySelectedInterests=[],currentRoomCode=null,currentRoomName=null,currentGameCode=null,board=['','','','','','','','',''],gameOver=false,myScore=0,oppScore=0,reports={},trustScores={},isVerified=false,myLang='en',liveOn=false,viewers=0;
 let ludoYou=0,ludoOpp=0,ludoTurn='you',ludoOver=false;
 let screenStream=null,camStream=null,camFacing='user',micOn=true;
@@ -348,9 +448,7 @@ function winBet(){if(!betPlaced||!currentBet)return;walletBalance+=currentBet*2;
 function loseBet(){if(!betPlaced||!currentBet)return;alert('😢 Lost Bet -'+currentBet);currentBet=0;betPlaced=false;}
 function googleLogin(){let n=prompt('Google Login Demo - Write Your Name:','Kamil');if(!n)return;document.getElementById('name').value=n;document.getElementById('email').value=n.toLowerCase().replace(/ /g,'')+'@gmail.com';alert('✅ Google Login Success! Now verify with OTP from Email');sendOTP();}
 function inviteFriend(){let link=location.href+'?invite=COFFEE-'+Math.floor(1000+Math.random()*9000);if(navigator.clipboard)navigator.clipboard.writeText(link);alert('📩 Invite Link Copied!\n'+link);}
-function checkForUpdate(){let savedVersion=localStorage.getItem('coffeeAppVersion');if(savedVersion && savedVersion!==APP_VERSION){document.getElementById('updateBanner').classList.remove('hidden');}else{localStorage.setItem('coffeeAppVersion',APP_VERSION);}}
-function applyUpdate(){localStorage.setItem('coffeeAppVersion',APP_VERSION);alert('✅ Updated! New Feature Added!');location.reload();}
-window.addEventListener('load',()=>{updateWalletUI();let saved=localStorage.getItem('coffeeUser');if(saved){try{let u=JSON.parse(saved);myPics=u.pics||[null,null,null];document.getElementById('auth').classList.add('hidden');document.getElementById('profileSetup').classList.add('hidden');document.getElementById('main').classList.remove('hidden');document.getElementById('welcomeText').innerText='Welcome, '+u.name;document.getElementById('mySavedPics').innerHTML=myPics.filter(p=>p).map(p=>`<img src="${p}">`).join('');let sf=localStorage.getItem('coffeeFriends');if(sf)friends=JSON.parse(sf);}catch(e){}}updateCityFilter();renderPeople();renderFriends();renderBazar();renderEvents();renderJobs();renderVideos();updatePrayer();setTimeout(checkForUpdate,1000);});
+window.addEventListener('load',()=>{updateWalletUI();let saved=localStorage.getItem('coffeeUser');if(saved){try{let u=JSON.parse(saved);myPics=u.pics||[null,null,null];document.getElementById('auth').classList.add('hidden');document.getElementById('profileSetup').classList.add('hidden');document.getElementById('main').classList.remove('hidden');document.getElementById('welcomeText').innerText='Welcome, '+u.name;document.getElementById('mySavedPics').innerHTML=myPics.filter(p=>p).map(p=>`<img src="${p}">`).join('');let sf=localStorage.getItem('coffeeFriends');if(sf)friends=JSON.parse(sf);}catch(e){}}updateCityFilter();renderPeople();renderFriends();renderBazar();renderEvents();renderJobs();renderVideos();updatePrayer();let sv=document.getElementById('showVersion');if(sv)sv.innerText=APP_VERSION;});
 function saveFriends(){localStorage.setItem('coffeeFriends',JSON.stringify(friends));}
 function toggleMyInterest(el){el.classList.toggle('sel');let t=el.innerText;if(mySelectedInterests.includes(t))mySelectedInterests=mySelectedInterests.filter(x=>x!==t);else mySelectedInterests.push(t);}
 async function sendOTP(){let email=document.getElementById('email').value.trim();if(!email||!email.includes('@'))return alert('Enter correct Email first!');currentOTP=Math.floor(100000+Math.random()*900000).toString();otpTime=Date.now();document.getElementById('otpBox').classList.remove('hidden');document.getElementById('otpInfo').innerText='Sending OTP to '+email+'... Please check Inbox / Spam!';if(EMAILJS_PUBLIC_KEY==="YOUR_PUBLIC_KEY"){document.getElementById('otpInfo').innerText='⚠️ EmailJS not setup yet! Demo OTP for now: '+currentOTP;alert('Demo OTP (until EmailJS setup): '+currentOTP);return;}try{await emailjs.send(EMAILJS_SERVICE_ID,EMAILJS_TEMPLATE_ID,{to_email:email,to_name:document.getElementById('name').value||'User',otp:currentOTP,from_name:'Coffee Night'});document.getElementById('otpInfo').innerText='✅ OTP Sent to '+email+'! Check Inbox / Spam! Valid for 5 minutes.';alert('✅ OTP Sent to your Email! Check Inbox / Spam!');}catch(e){document.getElementById('otpInfo').innerText='Email send failed. Your OTP is: '+currentOTP;alert('Email failed. Your OTP: '+currentOTP);}}
